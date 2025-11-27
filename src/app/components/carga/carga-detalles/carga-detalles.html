@@ -1,0 +1,79 @@
+<div class="layout">
+  <app-sidebar class="sidebar"></app-sidebar>
+
+<div class="container-fluid">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Detalles del Servicio {{servicio?.codigo}}</h2>
+    <button class="btn btn-secondary" (click)="volver()">
+      <i class="fas fa-arrow-left"></i> Volver
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && servicio" class="row">
+    <div class="col-md-4 mb-4">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">Información del Servicio</h5>
+        </div>
+        <div class="card-body">
+          <p><strong>Código:</strong> {{servicio.codigo}}</p>
+          <p><strong>Empresa:</strong> {{servicio.empresaNombre}}</p>
+          <p><strong>Fecha:</strong> {{servicio.fecha | date:'dd/MM/yyyy'}}</p>
+          <p><strong>Estado:</strong> 
+            <span class="badge bg-warning">{{servicio.estadoNombre}}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <div class="card">
+        <div class="card-header bg-info text-white">
+          <h5 class="mb-0">Vehículos Asignados</h5>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Placa</th>
+                  <th>Chofer</th>
+                  <th>Almacén</th>
+                  <th>Volumen</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let vehiculo of servicio.vehiculosAsignados">
+                  <td>{{vehiculo.vehiculoPlaca}}</td>
+                  <td>{{vehiculo.choferNombreCompleto}}</td>
+                  <td>{{vehiculo.almacenNombre}}</td>
+                  <td>{{vehiculo.volumenT || 0}} m³</td>
+                  <td>
+                    <span class="badge bg-warning">{{vehiculo.estadoNombre}}</span>
+                  </td>
+                  <td>
+                    <button class="btn btn-primary btn-sm" 
+                            (click)="registrarCarga(vehiculo)">
+                      <i class="fas fa-box"></i> Registrar Carga
+                    </button>
+                  </td>
+                </tr>
+                <tr *ngIf="servicio.vehiculosAsignados.length === 0">
+                  <td colspan="6" class="text-center">No hay vehículos asignados</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

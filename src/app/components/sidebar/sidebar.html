@@ -1,0 +1,109 @@
+<aside class="sidebar">
+  <nav class="nav-menu">
+
+    <a href="">
+      <h2 style="color: crimson; text-decoration: none  ; padding-left: 50px;">SysFLex</h2>
+
+    </a>
+    <a href="/" class="btn-inicio "  role="button" aria-expanded="false">
+      <i class="bi bi-house" style="width: 50px; padding-right: 5px;"></i>
+      <span> Inicio</span>
+    </a>
+    <a href="#collapseServicio" class="btn" data-bs-toggle="collapse" role="button" aria-expanded="false">
+      <i class="bi bi-calendar-check" style="padding-right: 5px;"></i>
+      <span>Registrar servicio</span>
+      <span class="arrow"><i class="fas fa-chevron-right"></i></span>
+    </a>
+    <div class="collapse btn_sub" id="collapseServicio">
+
+      <a routerLink="/servicio" class="nav-item submenu-item">
+        <i class="bi bi-car-front"></i>
+        Servicio
+      </a>
+      <a routerLink="/carga" class="nav-item submenu-item">
+        <i class="bi bi-clock-history"></i>
+        Carga
+      </a>
+
+    </div>
+
+    <a href="#collapseServicio2" class="btn" data-bs-toggle="collapse" role="button" aria-expanded="false">
+      <i class="bi bi-calendar-check" style="padding-right: 5px;"></i>
+      <span>Programacion</span>
+      <span class="arrow"><i class="fas fa-chevron-right"></i></span>
+    </a>
+    <div class="collapse btn_sub" id="collapseServicio2">
+
+      <a routerLink="#" class="nav-item submenu-item">
+        <i class="bi bi-car-front"></i>
+        XXXXXXXXXXX
+      </a>
+
+    </div>
+
+    <a href="#/entregas" class="btn" data-bs-toggle="collapse" role="button" aria-expanded="false">
+      <i class="bi bi-clipboard-check" style="padding-right: 5px;"></i>
+      <span>Entregas</span>
+      <span class="arrow"><i class="fas fa-chevron-right"></i></span>
+    </a>
+
+    <a href="#collapseCierre" class="btn" data-bs-toggle="collapse" role="button" aria-expanded="false">
+      <i class="bi bi-credit-card" style="padding-right: 5px;"></i>
+      <span>Cierre y Liquidacion</span>
+      <span class="arrow"><i class="fas fa-chevron-right"></i></span>
+    </a>
+    <div class="collapse btn_sub" id="collapseCierre">
+
+      <a routerLink="/preliquidacion" class="nav-item submenu-item">
+        <i class="bi bi-car-front"></i>
+        Generar preliquidacion
+      </a>
+
+    </div>
+
+    <a class="btn" data-bs-toggle="collapse" href="#collapseMantenimiento" role="button" aria-expanded="false"
+      aria-controls="collapseMantenimiento">
+      <i class="bi bi-wrench-adjustable-circle" style="padding-right: 5px;"></i>
+      <span>Control de mantenimiento</span>
+    </a>
+    <div class="collapse btn_sub" id="collapseMantenimiento">
+
+      <a routerLink="/mantenimiento" class="nav-item submenu-item">
+        <i class="bi bi-car-front"></i>
+        Mantenimientos
+      </a>
+
+      <a routerLink="/vehiculo" class="nav-item submenu-item">
+        <i class="bi bi-clock-history"></i>
+        Historial
+      </a>
+
+    </div>
+
+
+  </nav>
+  <div class="nav-config">
+    <a href="#/perfil" class="btn-user" role="button" aria-expanded="false">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Settings-icon-symbol-vector.png/600px-Settings-icon-symbol-vector.png?20181023000603"
+        alt="settings" width="15px" height="15px">
+      <span>Configuracion</span>
+    </a>
+    <a href="#" class="btn-user" role="button" (click)="logout()">
+  <span>Cerrar sesion</span>
+</a>
+    <div class="nav-user">
+      
+
+      <div class="nav-user">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqVg_URh9Mvrm3NYaTlCUyiM7r382ohELc1g&s" alt="user" width="50px">
+
+  <div class="user-info">
+    <b>{{ getUsername() }}</b>
+    <p>{{ getUserRole() }}</p>
+  </div>
+</div>
+
+    </div>
+  </div>
+</aside>
