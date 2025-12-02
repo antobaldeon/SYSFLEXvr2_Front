@@ -16,6 +16,21 @@ export class Sidebar {
   getUsername(): string {
     return this.authService.getUsername();
   }
+  getHomeLink(): string {
+  const role = this.authService.getUserRole();
+
+  switch (role) {
+    case 'ROLE_Secretaria':
+      return '/home-secretaria';
+    case 'ROLE_Gerente Operaciones':
+      return '/home-gerente';
+    case 'ROLE_Chofer':
+      return '/home-chofer';
+    default:
+      return '/login';
+  }
+}
+
 
   getUserRole(): string {
     return this.authService.getUserRole();

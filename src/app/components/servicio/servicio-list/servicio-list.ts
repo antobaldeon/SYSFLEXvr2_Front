@@ -65,7 +65,7 @@ export class ServicioList implements OnInit{
   }
 
   nuevoServicio(): void {
-    this.router.navigate(['/servicio/empresa']);
+    this.router.navigate(['/servicios/empresa']);
   }
 
   editarServicio(servicio: Servicio): void {

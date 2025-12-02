@@ -6,15 +6,18 @@ import { Auth } from '../services/auth';
   providedIn: 'root',
 })
 export class AuthGuard implements CanActivate{
-  constructor(private authService: Auth, private router: Router) {}
+  constructor(private auth: Auth, private router: Router) {}
 
   canActivate(): boolean {
-    if (this.authService.isAuthenticated()) {
-      return true;
+
+    const token = this.auth.getToken();
+
+    if (!token) {
+      this.router.navigate(['/login']);
+      return false;
     }
-    
-    this.router.navigate(['/login']);
-    return false;
+
+    return true;
   }
   
 }

@@ -18,38 +18,71 @@ export class Login implements OnInit{
 
   constructor(
     private fb: FormBuilder,
-    private authService: Auth, 
+    private authService: Auth,
     private router: Router
   ) {
     this.loginForm = this.fb.group({
-      username: ['', [Validators.required]],
-      password: ['', [Validators.required]]
+      username: ['', Validators.required],
+      password: ['', Validators.required]
     });
   }
 
   ngOnInit(): void {}
 
   onSubmit() {
-    if (this.loginForm.invalid) {
-      return;
-    }
+  if (this.loginForm.invalid) return;
 
     this.loading = true;
     this.error = '';
 
     const credentials = this.loginForm.value;
 
+    console.log("🔐 Login request enviado...");
+
     this.authService.login(credentials).subscribe({
       next: (response) => {
         this.loading = false;
-        this.router.navigate(['/home']);
-      },
-      error: (error) => {
+
+        console.log("🔐 Token recibido:", response.token);
+
+        if (!response.token) {
+          this.error = "El servidor no devolvió un token";
+          return;
+        }
+
+        this.authService.saveToken(response.token);
+
+        const rol = this.authService.getRoleFromToken();
+        console.log("🎭 ROL DECODIFICADO:", rol);
+
+        if (!rol) {
+          this.error = "Rol no autorizado";
+          return;
+        }
+
+        // Navegación por rol
+        switch (rol) {
+          case "ROLE_Secretaria":
+            this.router.navigate(['/home-secretaria']);
+            break;
+          case "ROLE_Gerente Operaciones":
+            this.router.navigate(['/home-gerente']);
+            break;
+          case "ROLE_Chofer":
+            this.router.navigate(['/home-chofer']);
+            break;
+          default:
+            this.error = "Rol no autorizado";
+        }
+        },
+
+      error: () => {
         this.loading = false;
         this.error = 'Usuario o contraseña incorrectos';
       }
-    });
-  }
+  });
+}
+
 
   get username() {
     return this.loginForm.get('username');

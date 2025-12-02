@@ -1,0 +1,11 @@
+<ng-container *ngIf="getUserRole() === 'ROLE_Secretaria'">
+  <app-home-secretaria></app-home-secretaria>
+</ng-container>
+
+<ng-container *ngIf="getUserRole() === 'ROLE_Gerente Operaciones'">
+  <app-home-gerente></app-home-gerente>
+</ng-container>
+
+<ng-container *ngIf="getUserRole() === 'ROLE_Chofer'">
+  <app-home-chofer></app-home-chofer>
+</ng-container>

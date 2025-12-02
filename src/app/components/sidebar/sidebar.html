@@ -1,109 +1,146 @@
 <aside class="sidebar">
   <nav class="nav-menu">
 
-    <a href="">
-      <h2 style="color: crimson; text-decoration: none  ; padding-left: 50px;">SysFLex</h2>
-
+    <!-- LOGO -->
+    <a>
+      <h2 style="color: crimson; text-decoration: none; padding-left: 50px;">SysFLex</h2>
     </a>
-    <a href="/" class="btn-inicio "  role="button" aria-expanded="false">
-      <i class="bi bi-house" style="width: 50px; padding-right: 5px;"></i>
-      <span> Inicio</span>
+
+    <!-- INICIO (todos los roles lo ven) -->
+    <a [routerLink]="getHomeLink()" class="btn-inicio">
+      <i class="bi bi-house" style="padding-right: 5px;"></i>
+      <span>Inicio</span>
     </a>
-    <a href="#collapseServicio" class="btn" data-bs-toggle="collapse" role="button" aria-expanded="false">
-      <i class="bi bi-calendar-check" style="padding-right: 5px;"></i>
-      <span>Registrar servicio</span>
-      <span class="arrow"><i class="fas fa-chevron-right"></i></span>
-    </a>
-    <div class="collapse btn_sub" id="collapseServicio">
 
-      <a routerLink="/servicio" class="nav-item submenu-item">
-        <i class="bi bi-car-front"></i>
-        Servicio
-      </a>
-      <a routerLink="/carga" class="nav-item submenu-item">
-        <i class="bi bi-clock-history"></i>
-        Carga
-      </a>
+    <!-- ============================= -->
+    <!-- 🔻 SECRETARIA -->
+    <!-- ============================= -->
+    <ng-container *ngIf="getUserRole() === 'ROLE_Secretaria'">
 
-    </div>
-
-    <a href="#collapseServicio2" class="btn" data-bs-toggle="collapse" role="button" aria-expanded="false">
-      <i class="bi bi-calendar-check" style="padding-right: 5px;"></i>
-      <span>Programacion</span>
-      <span class="arrow"><i class="fas fa-chevron-right"></i></span>
-    </a>
-    <div class="collapse btn_sub" id="collapseServicio2">
-
-      <a routerLink="#" class="nav-item submenu-item">
-        <i class="bi bi-car-front"></i>
-        XXXXXXXXXXX
+      <!-- Registrar servicio -->
+      <a href="#collapseServicio" class="btn" data-bs-toggle="collapse">
+        <i class="bi bi-calendar-check" style="padding-right: 5px;"></i>
+        <span>Registrar servicio</span>
+        <span class="arrow"><i class="fas fa-chevron-right"></i></span>
       </a>
 
-    </div>
+      <div class="collapse btn_sub" id="collapseServicio">
+        <a routerLink="/servicio" class="nav-item submenu-item">
+          <i class="bi bi-car-front"></i> Servicio
+        </a>
 
-    <a href="#/entregas" class="btn" data-bs-toggle="collapse" role="button" aria-expanded="false">
-      <i class="bi bi-clipboard-check" style="padding-right: 5px;"></i>
-      <span>Entregas</span>
-      <span class="arrow"><i class="fas fa-chevron-right"></i></span>
-    </a>
+        <a routerLink="/carga" class="nav-item submenu-item">
+          <i class="bi bi-clock-history"></i> Carga
+        </a>
+      </div>
 
-    <a href="#collapseCierre" class="btn" data-bs-toggle="collapse" role="button" aria-expanded="false">
-      <i class="bi bi-credit-card" style="padding-right: 5px;"></i>
-      <span>Cierre y Liquidacion</span>
-      <span class="arrow"><i class="fas fa-chevron-right"></i></span>
-    </a>
-    <div class="collapse btn_sub" id="collapseCierre">
+      <!-- Cierre y liquidación -->
+      <a href="#collapseCierre" class="btn" data-bs-toggle="collapse">
+        <i class="bi bi-credit-card" style="padding-right: 5px;"></i>
+        <span>Cierre y Liquidación</span>
+      </a>
+      <div class="collapse btn_sub" id="collapseCierre">
+        <a routerLink="/preliquidacion" class="nav-item submenu-item">
+          <i class="bi bi-car-front"></i> Generar preliquidación
+        </a>
+      </div>
 
-      <a routerLink="/preliquidacion" class="nav-item submenu-item">
-        <i class="bi bi-car-front"></i>
-        Generar preliquidacion
+      <!-- Mantenimiento -->
+      <a class="btn" data-bs-toggle="collapse" href="#collapseMantenimiento">
+        <i class="bi bi-wrench-adjustable-circle" style="padding-right: 5px;"></i>
+        <span>Control de mantenimiento</span>
+      </a>
+      <div class="collapse btn_sub" id="collapseMantenimiento">
+        <a routerLink="/mantenimiento" class="nav-item submenu-item">
+          <i class="bi bi-car-front"></i> Mantenimientos
+        </a>
+
+        <a routerLink="/vehiculos" class="nav-item submenu-item">
+          <i class="bi bi-clock-history"></i> Historial
+        </a>
+      </div>
+
+    </ng-container>
+
+    <!-- ============================= -->
+    <!-- 🔻 GERENTE -->
+    <!-- ============================= -->
+    <ng-container *ngIf="getUserRole() === 'ROLE_Gerente Operaciones'">
+
+      <a href="#collapseServicio2" class="btn" data-bs-toggle="collapse">
+        <i class="bi bi-calendar-check" style="padding-right: 5px;"></i>
+        <span>Registrar Servicio</span>
       </a>
 
-    </div>
+      <div class="collapse btn_sub" id="collapseServicio2">
+        <a routerLink="/servicio" class="nav-item submenu-item">
+          <i class="bi bi-car-front"></i>
+          Programar Servicio
+        </a>
+      </div>
 
-    <a class="btn" data-bs-toggle="collapse" href="#collapseMantenimiento" role="button" aria-expanded="false"
-      aria-controls="collapseMantenimiento">
-      <i class="bi bi-wrench-adjustable-circle" style="padding-right: 5px;"></i>
-      <span>Control de mantenimiento</span>
-    </a>
-    <div class="collapse btn_sub" id="collapseMantenimiento">
-
-      <a routerLink="/mantenimiento" class="nav-item submenu-item">
-        <i class="bi bi-car-front"></i>
-        Mantenimientos
+      <a href="#collapseCierre" class="btn" data-bs-toggle="collapse">
+        <i class="bi bi-credit-card" style="padding-right: 5px;"></i>
+        <span>Pagos y Liquidación</span>
       </a>
 
-      <a routerLink="/vehiculo" class="nav-item submenu-item">
-        <i class="bi bi-clock-history"></i>
-        Historial
+      <div class="collapse btn_sub" id="collapseCierre">
+        <a routerLink="/pago" class="nav-item submenu-item">
+          <i class="bi bi-cash-stack"></i> Registrar Pago
+        </a>
+      </div>
+
+    </ng-container>
+
+    <!-- ============================= -->
+    <!-- 🔻 CHOFER -->
+    <!-- ============================= -->
+    <ng-container *ngIf="getUserRole() === 'ROLE_Chofer'">
+
+      <a href="#collapseChofer" class="btn" data-bs-toggle="collapse">
+        <i class="bi bi-truck" style="padding-right: 5px;"></i>
+        <span>Mis entregas</span>
       </a>
 
-    </div>
+      <div class="collapse btn_sub" id="collapseChofer">
+        <a routerLink="/entrada-salida" class="nav-item submenu-item">
+          <i class="bi bi-door-open"></i> Registrar entrada/salida
+        </a>
 
+        <a routerLink="/documento" class="nav-item submenu-item">
+          <i class="bi bi-file-earmark-plus"></i> Registrar Documento
+        </a>
+
+        <a routerLink="/finalizar" class="nav-item submenu-item">
+          <i class="bi bi-flag-checkered"></i> Finalizar Servicio
+        </a>
+      </div>
+
+    </ng-container>
 
   </nav>
+
+  <!-- CONFIGURACIÓN Y USUARIO -->
   <div class="nav-config">
-    <a href="#/perfil" class="btn-user" role="button" aria-expanded="false">
+    <a class="btn-user">
       <img
         src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Settings-icon-symbol-vector.png/600px-Settings-icon-symbol-vector.png?20181023000603"
-        alt="settings" width="15px" height="15px">
-      <span>Configuracion</span>
+        alt="settings" width="15" height="15">
+      <span>Configuración</span>
     </a>
-    <a href="#" class="btn-user" role="button" (click)="logout()">
-  <span>Cerrar sesion</span>
-</a>
+
+    <a class="btn-user" role="button" (click)="logout()">
+      <span>Cerrar sesión</span>
+    </a>
+
     <div class="nav-user">
-      
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqVg_URh9Mvrm3NYaTlCUyiM7r382ohELc1g&s" 
+           alt="user" width="50">
 
-      <div class="nav-user">
-  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqVg_URh9Mvrm3NYaTlCUyiM7r382ohELc1g&s" alt="user" width="50px">
-
-  <div class="user-info">
-    <b>{{ getUsername() }}</b>
-    <p>{{ getUserRole() }}</p>
-  </div>
-</div>
-
+      <div class="user-info">
+        <b>{{ getUsername() }}</b>
+        <p>{{ getUserRole() }}</p>
+      </div>
     </div>
   </div>
 </aside>

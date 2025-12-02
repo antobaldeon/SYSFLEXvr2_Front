@@ -60,7 +60,7 @@ export class ServicioEmpresa implements OnInit{
       });
 
       // Navegar a la siguiente vista
-      this.router.navigate(['/servicio/vehiculos']);
+      this.router.navigate(['/servicios/vehiculos']);
     } else {
       alert('Por favor seleccione una empresa y fecha');
     }
